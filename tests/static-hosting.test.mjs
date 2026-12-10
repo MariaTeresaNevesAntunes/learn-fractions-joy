@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -42,4 +42,26 @@ test('route recovery refuses an external protocol-relative address', () => {
     history: { replaceState: () => { changed = true; } },
   } });
   assert.equal(changed, false);
+});
+
+test('the single Pages workflow builds main pushes and publishes dist', () => {
+  const workflow = read('.github/workflows/deploy.yml');
+  const workflows = readdirSync(new URL('../.github/workflows/', import.meta.url))
+    .filter((file) => /\.ya?ml$/.test(file))
+    .filter((file) => read(`.github/workflows/${file}`).includes('actions/deploy-pages@'));
+  assert.deepEqual(workflows, ['deploy.yml']);
+  assert.match(workflow, /push:\s+branches:\s+- main/);
+  assert.match(workflow, /run: npm ci && npm run build/);
+  assert.match(workflow, /uses: actions\/upload-pages-artifact@v3\s+with:\s+path: dist/);
+  assert.match(workflow, /needs: build/);
+  assert.match(workflow, /uses: actions\/deploy-pages@v4/);
+});
+
+test('Pages verifies CNAME, ads.txt and 404.html before uploading', () => {
+  const workflow = read('.github/workflows/deploy.yml');
+  assert.match(workflow, /for file in CNAME ads\.txt 404\.html; do/);
+  assert.match(workflow, /cp "public\/\$file" "dist\/\$file"/);
+  assert.match(workflow, /test -s "dist\/\$file"/);
+  assert.match(workflow, /cmp "public\/\$file" "dist\/\$file"/);
+  assert.ok(workflow.indexOf('cmp "public/$file" "dist/$file"') < workflow.indexOf('actions/upload-pages-artifact@'));
 });

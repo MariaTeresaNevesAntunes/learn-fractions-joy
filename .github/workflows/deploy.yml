@@ -29,11 +29,16 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies and build
+        run: npm ci && npm run build
 
-      - name: Build
-        run: npm run build
+      - name: Ensure required static hosting files
+        run: |
+          for file in CNAME ads.txt 404.html; do
+            cp "public/$file" "dist/$file"
+            test -s "dist/$file"
+            cmp "public/$file" "dist/$file"
+          done
 
       - name: Generate crawlable pages for client-side routes
         run: |
