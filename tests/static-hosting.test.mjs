@@ -65,3 +65,21 @@ test('Pages verifies CNAME, ads.txt and 404.html before uploading', () => {
   assert.match(workflow, /cmp "public\/\$file" "dist\/\$file"/);
   assert.ok(workflow.indexOf('cmp "public/$file" "dist/$file"') < workflow.indexOf('actions/upload-pages-artifact@'));
 });
+
+test('the npm lockfile matches every direct dependency in the manifest', () => {
+  const manifest = JSON.parse(read('package.json'));
+  const lock = JSON.parse(read('package-lock.json'));
+  for (const group of ['dependencies', 'devDependencies']) {
+    assert.deepEqual(lock.packages[''][group], manifest[group]);
+    for (const name of Object.keys(manifest[group])) {
+      assert.ok(lock.packages[`node_modules/${name}`], `${name} must have a locked package`);
+    }
+  }
+});
+
+test('Pages has publication permissions and uses the verified Node version', () => {
+  const workflow = read('.github/workflows/deploy.yml');
+  assert.match(workflow, /permissions:\s+contents: read\s+pages: write\s+id-token: write/);
+  assert.match(workflow, /node-version: 22/);
+  assert.match(workflow, /cache: npm\s+cache-dependency-path: package-lock\.json/);
+});
