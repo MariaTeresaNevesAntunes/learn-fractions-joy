@@ -3,6 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Activated only after advertising consent. -->
+    <script
+      id="mtna-adsense-script"
+      type="text/plain"
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8664195567929159"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // Restore a direct GitHub Pages request before React starts.
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var route = params.get("mtna-route");
+        if (route && route.charAt(0) === "/" && route.charAt(1) !== "/") {
+          window.history.replaceState(null, "", route);
+        }
+      })();
+    </script>
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <title>MTNA - Aprenda Frações com Maria Teresa Neves Antunes</title>

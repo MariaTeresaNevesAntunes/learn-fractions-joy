@@ -8,14 +8,14 @@ const ADSENSE_CLIENT = "ca-pub-8664195567929159";
 
 const loadAdSense = () => {
   const existingScript = document.querySelector(
-    `script[src*="adsbygoogle.js"][src*="${ADSENSE_CLIENT}"]`,
+    `script[src*="adsbygoogle.js"][src*="${ADSENSE_CLIENT}"]:not([type="text/plain"])`,
   );
 
   if (existingScript) {
-    window.dispatchEvent(new Event("mtna-adsense-ready"));
     return;
   }
 
+  const consentScript = document.getElementById("mtna-adsense-script");
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
@@ -23,7 +23,8 @@ const loadAdSense = () => {
   script.addEventListener("load", () => {
     window.dispatchEvent(new Event("mtna-adsense-ready"));
   });
-  document.head.appendChild(script);
+  if (consentScript) consentScript.replaceWith(script);
+  else document.head.appendChild(script);
 };
 
 const CookieConsent = () => {
