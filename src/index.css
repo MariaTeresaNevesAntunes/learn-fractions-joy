@@ -389,25 +389,27 @@
     right: 3rem;
     top: 9rem;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     font-weight: 800;
-    color: #0f2d4d;
+    color: hsl(var(--foreground));
   }
 
   .fraction-value {
-    font-size: clamp(4rem, 7vw, 8rem);
+    font-size: 5rem;
     line-height: 0.9;
     font-family: "Space Grotesk", sans-serif;
   }
 
   .fraction-line {
-    width: 180px;
-    height: 8px;
+    width: 1em;
+    font-size: 5rem;
+    height: 5px;
     border-radius: 999px;
-    background: #0f2d4d;
-    margin: 0 0.5rem;
+    background: currentColor;
+    margin: 0;
   }
 
   @media (max-width: 1024px) {
@@ -464,7 +466,7 @@
     }
 
     .fraction-line {
-      width: 120px;
+      width: 1em;
     }
   }
 

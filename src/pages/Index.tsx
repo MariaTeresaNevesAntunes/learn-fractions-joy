@@ -168,10 +168,10 @@ const Index = () => {
                 </div>
               </div>
 
-              <div className="fraction-block">
-                <span className="fraction-value fraction-num">3</span>
-                <span className="fraction-line" />
-                <span className="fraction-value fraction-den">4</span>
+              <div className="fraction-block" role="img" aria-label="Três quartos">
+                <span className="fraction-value fraction-num" aria-hidden="true">3</span>
+                <span className="fraction-line" aria-hidden="true" />
+                <span className="fraction-value fraction-den" aria-hidden="true">4</span>
               </div>
             </div>
           </div>
