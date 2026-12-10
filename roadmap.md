@@ -1,6 +1,5 @@
-# Static hosting safeguards
+# Roadmap
 
-- [x] Confirm exact ads.txt publisher entry and custom-domain CNAME.
-- [x] Define the AdSense script in the document head while preserving consent.
-- [x] Restore direct GitHub Pages subpage requests through public/404.html.
-- [x] Verify static files, consent and direct-route recovery.
+- [x] Static hosting safeguards (ads.txt, CNAME, AdSense consent, 404 route recovery).
+- [x] Study guides: /guia-fracoes, /razoes-proporcoes, /percentagens with 10-question quiz.
+- [x] Shared footer on every page; full main menu including small screens.

@@ -221,17 +221,6 @@ const About = () => {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t mt-16 py-8">
-        <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <p>© {new Date().getFullYear()} MTNA - Domine as Frações. Todos os direitos reservados.</p>
-          <div className="flex justify-center gap-6 mt-4">
-            <Link to="/privacidade" className="hover:text-foreground transition-colors">Privacidade</Link>
-            <Link to="/termos" className="hover:text-foreground transition-colors">Termos</Link>
-            <Link to="/contacto" className="hover:text-foreground transition-colors">Contacto</Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

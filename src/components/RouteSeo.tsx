@@ -24,6 +24,24 @@ const routeMeta: Record<string, Meta> = {
     description:
       "Módulos teóricos sobre frações, do conceito de numerador e denominador às operações e problemas aplicados, explicados passo a passo.",
   },
+  "/guia-fracoes": {
+    title: `Guia Completo de Frações — Tipos, Simplificação e Operações | ${SUFFIX}`,
+    description:
+      "Numerador e denominador, frações próprias, impróprias, aparentes e numerais mistos, frações equivalentes, simplificação e as quatro operações com exemplos resolvidos.",
+    type: "article",
+  },
+  "/razoes-proporcoes": {
+    title: `Razões e Proporções — Regra de Três Simples | ${SUFFIX}`,
+    description:
+      "O que é uma razão, como simplificá-la, a propriedade fundamental das proporções e a regra de três simples aplicada a receitas, escalas e mapas.",
+    type: "article",
+  },
+  "/percentagens": {
+    title: `Percentagens — Conversões, Descontos e Quiz | ${SUFFIX}`,
+    description:
+      "Conceito de percentagem, conversão entre fração, número decimal e percentagem, cálculo mental, aumentos e descontos, com um quiz prático de 10 perguntas.",
+    type: "article",
+  },
   "/exercicios": {
     title: `Exercícios de Frações Resolvidos | ${SUFFIX}`,
     description:

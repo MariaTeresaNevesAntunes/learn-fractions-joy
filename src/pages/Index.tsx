@@ -12,6 +12,8 @@ import {
   CheckCircle,
   PieChart,
   PlayCircle,
+  Percent,
+  Scale,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,6 +26,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { useProgress } from "@/hooks/useProgress";
 import AdSensePlaceholder from "@/components/AdSensePlaceholder";
+import Header from "@/components/Header";
 
 const Index = () => {
   const { getOverallProgress, progress } = useProgress();
@@ -38,6 +41,27 @@ const Index = () => {
       color: "bg-primary/10 text-primary",
     },
     {
+      icon: BookOpen,
+      title: "Guia Completo de Frações",
+      description: "Tipos de frações, simplificação e as quatro operações",
+      href: "/guia-fracoes",
+      color: "bg-primary/10 text-primary",
+    },
+    {
+      icon: Scale,
+      title: "Razões e Proporções",
+      description: "Regra de três simples em receitas, escalas e mapas",
+      href: "/razoes-proporcoes",
+      color: "bg-secondary/10 text-secondary",
+    },
+    {
+      icon: Percent,
+      title: "Percentagens",
+      description: "Conversões, descontos, aumentos e um quiz prático",
+      href: "/percentagens",
+      color: "bg-accent/10 text-accent-foreground",
+    },
+    {
       icon: PenTool,
       title: "Exercícios Práticos",
       description: "Pratique com feedback imediato e explicações",
@@ -47,7 +71,7 @@ const Index = () => {
     {
       icon: Brain,
       title: "Quiz Interativo",
-      description: "Teste seus conhecimentos por módulo ou geral",
+      description: "Teste os seus conhecimentos por módulo ou geral",
       href: "/quiz",
       color: "bg-accent/10 text-accent-foreground",
     },
@@ -83,74 +107,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
-            <div className="relative">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center shadow-lg shadow-primary/25">
-                <span className="text-primary-foreground font-black text-sm tracking-tight">
-                  MTNA
-                </span>
-              </div>
-              <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-md bg-secondary flex items-center justify-center">
-                <span className="text-secondary-foreground font-bold text-xs">
-                  ½
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-lg leading-tight">
-                MTNA
-              </span>
-              <span className="text-xs text-muted-foreground">
-                Domine as Frações
-              </span>
-            </div>
-          </Link>
-          <nav className="hidden md:flex items-center gap-6">
-            <Link to="/" className="text-foreground font-medium">
-              Início
-            </Link>
-            <Link
-              to="/teoria"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Teoria
-            </Link>
-            <Link
-              to="/exercicios"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Exercícios
-            </Link>
-            <Link
-              to="/quiz"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Quiz
-            </Link>
-            <Link
-              to="/flashcards"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Flashcards
-            </Link>
-            <Link
-              to="/visualizacoes"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Visualizações
-            </Link>
-            <Link
-              to="/videos"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Vídeos
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero Section */}
       <section className="premium-hero-wrap">
@@ -228,7 +185,7 @@ const Index = () => {
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <CheckCircle className="w-6 h-6 text-secondary" />
-                <span className="font-medium">Seu Progresso Geral</span>
+                <span className="font-medium">O Seu Progresso Geral</span>
               </div>
               <div className="flex-1 max-w-md w-full">
                 <div className="flex items-center gap-4">
@@ -258,7 +215,7 @@ const Index = () => {
               dominar frações.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, index) => (
               <Link key={feature.title} to={feature.href}>
                 <Card
@@ -278,7 +235,7 @@ const Index = () => {
                   </CardHeader>
                   <CardContent>
                     <span className="text-primary text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
-                      Acessar <ArrowRight className="w-4 h-4" />
+                      Aceder <ArrowRight className="w-4 h-4" />
                     </span>
                   </CardContent>
                 </Card>
@@ -585,66 +542,6 @@ const Index = () => {
           </section>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="py-8 border-t">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-4">
-            <div className="text-center md:text-left">
-              <p className="text-muted-foreground text-sm">
-                © {new Date().getFullYear()} MTNA - Domine as Frações. Desenvolvido por{" "}
-                <strong>Maria Teresa Neves Antunes</strong>.
-              </p>
-              <p className="text-muted-foreground text-xs mt-1">
-                Plataforma educativa gratuita para aprender matemática.
-              </p>
-            </div>
-            <nav className="flex flex-wrap items-center justify-center gap-4 text-sm">
-              <Link
-                to="/sobre"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Sobre
-              </Link>
-              <Link
-                to="/privacidade"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Privacidade
-              </Link>
-              <Link
-                to="/cookies"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Cookies
-              </Link>
-              <Link
-                to="/termos"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Termos
-              </Link>
-              <Link
-                to="/contacto"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Contacto
-              </Link>
-            </nav>
-          </div>
-          <div className="text-center text-xs text-muted-foreground border-t pt-4">
-            <p>
-              Contacto:{" "}
-              <a
-                href="mailto:mtna.fracoes@gmail.com"
-                className="text-primary hover:underline"
-              >
-                mtna.fracoes@gmail.com
-              </a>
-            </p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

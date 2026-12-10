@@ -16,7 +16,11 @@ import Terms from "./pages/Terms";
 import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Cookies from "./pages/Cookies";
+import FractionsGuide from "./pages/FractionsGuide";
+import RatiosProportions from "./pages/RatiosProportions";
+import Percentages from "./pages/Percentages";
 import NotFound from "./pages/NotFound";
+import Footer from "./components/Footer";
 import RouteSeo from "./components/RouteSeo";
 import CookieConsent from "./components/CookieConsent";
 
@@ -33,6 +37,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/teoria" element={<Theory />} />
           <Route path="/teoria/:moduleId" element={<TheoryModule />} />
+          <Route path="/guia-fracoes" element={<FractionsGuide />} />
+          <Route path="/razoes-proporcoes" element={<RatiosProportions />} />
+          <Route path="/percentagens" element={<Percentages />} />
           <Route path="/exercicios" element={<Exercises />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/flashcards" element={<Flashcards />} />
@@ -46,6 +53,7 @@ const App = () => (
           <Route path="/cookies" element={<Cookies />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <Footer />
         <CookieConsent />
       </BrowserRouter>
     </TooltipProvider>
