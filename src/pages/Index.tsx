@@ -14,6 +14,7 @@ import {
   PlayCircle,
   Percent,
   Scale,
+  Sigma,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +28,7 @@ import { Progress } from "@/components/ui/progress";
 import { useProgress } from "@/hooks/useProgress";
 import AdSensePlaceholder from "@/components/AdSensePlaceholder";
 import Header from "@/components/Header";
+import HomeGuide from "@/components/HomeGuide";
 
 const Index = () => {
   const { getOverallProgress, progress } = useProgress();
@@ -46,6 +48,13 @@ const Index = () => {
       description: "Tipos de frações, simplificação e as quatro operações",
       href: "/guia-fracoes",
       color: "bg-primary/10 text-primary",
+    },
+    {
+      icon: Sigma,
+      title: "Frações Algébricas",
+      description: "Domínio, simplificação por fatorização e operações",
+      href: "/fracoes-algebricas",
+      color: "bg-secondary/10 text-secondary",
     },
     {
       icon: Scale,
@@ -262,26 +271,12 @@ const Index = () => {
           </div>
           <div className="flex flex-wrap justify-center gap-8">
             {[
-              { num: 1, den: 2, color: "bg-primary" },
-              { num: 2, den: 3, color: "bg-secondary" },
-              { num: 3, den: 4, color: "bg-accent" },
+              { num: 1, den: 2, fill: "fill-primary" },
+              { num: 2, den: 3, fill: "fill-secondary" },
+              { num: 3, den: 4, fill: "fill-accent" },
             ].map((frac, idx) => (
               <div key={idx} className="text-center">
                 <div className="relative w-32 h-32 rounded-full border-4 border-muted overflow-hidden mb-4">
-                  <div
-                    className={`absolute inset-0 ${frac.color}`}
-                    style={{
-                      clipPath: `polygon(50% 50%, 50% 0%, ${50 + 50 * Math.sin((2 * Math.PI * frac.num) / frac.den)}% ${50 - 50 * Math.cos((2 * Math.PI * frac.num) / frac.den)}%, ${frac.num / frac.den > 0.5 ? "100% 0%, 100% 100%, 0% 100%, 0% 0%," : ""} 50% 0%)`,
-                    }}
-                  />
-                  <div
-                    className={`absolute inset-0 ${frac.color}`}
-                    style={{
-                      transform: `rotate(${-90}deg)`,
-                      transformOrigin: "50% 50%",
-                      clipPath: `conic-gradient(from 0deg, transparent 0%, transparent ${(frac.num / frac.den) * 100}%, red ${(frac.num / frac.den) * 100}%)`,
-                    }}
-                  />
                   <svg
                     viewBox="0 0 100 100"
                     className="absolute inset-0 w-full h-full"
@@ -297,7 +292,7 @@ const Index = () => {
                     />
                     <path
                       d={`M 50 50 L 50 2 A 48 48 0 ${frac.num / frac.den > 0.5 ? 1 : 0} 1 ${50 + 48 * Math.sin((2 * Math.PI * frac.num) / frac.den)} ${50 - 48 * Math.cos((2 * Math.PI * frac.num) / frac.den)} Z`}
-                      className={frac.color.replace("bg-", "fill-")}
+                      className={frac.fill}
                     />
                   </svg>
                 </div>
@@ -311,6 +306,8 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      <HomeGuide />
 
       <section
         aria-labelledby="fraction-history-heading"

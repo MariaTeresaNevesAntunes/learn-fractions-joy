@@ -83,3 +83,13 @@ test('Pages has publication permissions and uses the verified Node version', () 
   assert.match(workflow, /node-version: 22/);
   assert.match(workflow, /cache: npm\s+cache-dependency-path: package-lock\.json/);
 });
+test('every public page is in the sitemap and the Pages route copies', () => {
+  const paths = [...read('src/App.tsx').matchAll(/<Route path="\/([^"*:]+)"/g)].map((m) => m[1]);
+  assert.ok(paths.includes('fracoes-algebricas'));
+  const copies = read('.github/workflows/deploy.yml').match(/for route in (.+); do/)[1].split(' ');
+  const sitemap = read('public/sitemap.xml');
+  for (const path of paths) {
+    assert.ok(copies.includes(path), `route copy missing for ${path}`);
+    if (path !== 'contato') assert.ok(sitemap.includes(`https://learn-fractions-joy.com/${path}/</loc>`), `sitemap missing ${path}`);
+  }
+});

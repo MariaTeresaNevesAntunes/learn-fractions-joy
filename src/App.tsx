@@ -17,6 +17,7 @@ import Contact from "./pages/Contact";
 import About from "./pages/About";
 import Cookies from "./pages/Cookies";
 import FractionsGuide from "./pages/FractionsGuide";
+import AlgebraicFractions from "./pages/AlgebraicFractions";
 import RatiosProportions from "./pages/RatiosProportions";
 import Percentages from "./pages/Percentages";
 import NotFound from "./pages/NotFound";
@@ -38,6 +39,7 @@ const App = () => (
           <Route path="/teoria" element={<Theory />} />
           <Route path="/teoria/:moduleId" element={<TheoryModule />} />
           <Route path="/guia-fracoes" element={<FractionsGuide />} />
+          <Route path="/fracoes-algebricas" element={<AlgebraicFractions />} />
           <Route path="/razoes-proporcoes" element={<RatiosProportions />} />
           <Route path="/percentagens" element={<Percentages />} />
           <Route path="/exercicios" element={<Exercises />} />

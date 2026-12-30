@@ -30,6 +30,12 @@ const routeMeta: Record<string, Meta> = {
       "Numerador e denominador, frações próprias, impróprias, aparentes e numerais mistos, frações equivalentes, simplificação e as quatro operações com exemplos resolvidos.",
     type: "article",
   },
+  "/fracoes-algebricas": {
+    title: `Frações Algébricas — Domínio, Simplificação e Operações | ${SUFFIX}`,
+    description:
+      "Definição de fração algébrica P(x)/Q(x), condição de existência, simplificação por fatorização e as quatro operações, com exemplos resolvidos e perguntas frequentes.",
+    type: "article",
+  },
   "/razoes-proporcoes": {
     title: `Razões e Proporções — Regra de Três Simples | ${SUFFIX}`,
     description:

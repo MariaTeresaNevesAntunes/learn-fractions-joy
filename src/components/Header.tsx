@@ -6,6 +6,7 @@ const navLinks = [
   { to: "/", label: "Início" },
   { to: "/teoria", label: "Teoria" },
   { to: "/guia-fracoes", label: "Guia de Frações" },
+  { to: "/fracoes-algebricas", label: "Frações Algébricas" },
   { to: "/razoes-proporcoes", label: "Razões e Proporções" },
   { to: "/percentagens", label: "Percentagens" },
   { to: "/exercicios", label: "Exercícios" },
@@ -54,7 +55,7 @@ const Header = () => {
 
         <nav
           aria-label="Menu principal"
-          className="hidden xl:flex items-center gap-4 text-sm"
+          className="hidden xl:flex items-center gap-3 text-sm"
         >
           {navLinks.map((link) => (
             <Link

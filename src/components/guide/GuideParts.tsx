@@ -21,7 +21,7 @@ export const GuideLayout = ({
   <div className="bg-background">
     <Header />
     <main className="container mx-auto px-4 py-10 md:py-14">
-      <article className="max-w-3xl mx-auto">
+      <article className="max-w-3xl mx-auto [font-variant-ligatures:none]">
         <header className="mb-10">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3">
             {eyebrow}
@@ -109,6 +109,20 @@ export const Math = ({ children }: { children: ReactNode }) => (
   <span className="font-semibold whitespace-nowrap text-foreground">
     {children}
   </span>
+);
+
+export const Frac = ({ n, d }: { n: ReactNode; d: ReactNode }) => (
+  <span className="inline-flex flex-col items-stretch text-center align-middle mx-1 font-semibold leading-tight whitespace-nowrap text-foreground">
+    <span className="px-1.5 pb-0.5">{n}</span>
+    <span className="sr-only"> sobre </span>
+    <span className="px-1.5 pt-0.5 border-t-2 border-current">{d}</span>
+  </span>
+);
+
+export const Eq = ({ children }: { children: ReactNode }) => (
+  <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 py-2 text-center font-semibold">
+    {children}
+  </p>
 );
 
 export const NextSteps = ({
