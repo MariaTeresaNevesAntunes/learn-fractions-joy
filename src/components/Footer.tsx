@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
 const links = [
-  { to: "/fracoes-algebricas", label: "Frações Algébricas" },
   { to: "/sobre", label: "Sobre Nós" },
   { to: "/contacto", label: "Contacto" },
   { to: "/privacidade", label: "Política de Privacidade" },
